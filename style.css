@@ -1,0 +1,547 @@
+@import url('https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --bg:         #0f0c08;
+    --bg2:        #1a1510;
+    --bg3:        #241e16;
+    --border:     #5a4a2a;
+    --gold:       #c9a84c;
+    --gold-light: #e8c97a;
+    --red:        #8b2020;
+    --red-light:  #c0392b;
+    --text:       #e8dcc8;
+    --text-dim:   #a09070;
+    --radius:     6px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(90,74,42,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,32,32,0.1) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%235a4a2a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    color: var(--text);
+    font-family: 'Crimson Text', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* HEADER */
+/* HEADER / NAVBAR */
+.site-header {
+    background: linear-gradient(180deg, #0a0806 0%, var(--bg2) 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    text-decoration: none;
+    text-shadow: 0 0 20px rgba(201,168,76,0.4);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-link {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--gold);
+    border-color: var(--border);
+    background: var(--bg3);
+}
+
+.nav-link.attivo {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.08);
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.page-title {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+/* CARD GRID */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-personaggio {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+.card-personaggio:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 24px rgba(201,168,76,0.15);
+    border-color: var(--gold);
+}
+
+.card-img { height: 200px; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.card-body { padding: 1.2rem; }
+
+.card-body h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    font-size: 1.25rem;
+    margin-bottom: 0.2rem;
+}
+
+.card-sub {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+}
+
+.stats-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.8rem;
+}
+
+.stat-chip {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+}
+
+.card-bg {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+.btn-primary, .btn-secondary, .btn-danger {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border-radius: var(--radius);
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #b8860b, var(--gold));
+    color: #0f0c08;
+    font-weight: 700;
+}
+.btn-primary:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-danger {
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red-light);
+}
+.btn-danger:hover { background: var(--red); color: var(--text); }
+
+/* FORM */
+.form-personaggio {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+fieldset {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    background: var(--bg2);
+}
+
+legend {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.95rem;
+    padding: 0 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+label {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.03em;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    padding: 0.5rem 0.8rem;
+    font-family: 'Crimson Text', serif;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+    width: 100%;
+}
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(201,168,76,0.15);
+}
+textarea { resize: vertical; }
+
+.stat-box input { text-align: center; font-size: 1.1rem; }
+
+/* MESSAGGI */
+.messaggio {
+    padding: 0.8rem 1.2rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+}
+.successo { background: rgba(40,80,40,0.3); border: 1px solid #4a8a4a; color: #90c890; }
+.errore   { background: rgba(80,20,20,0.3); border: 1px solid var(--red); color: #e08080; }
+
+.vuoto { text-align: center; padding: 3rem; color: var(--text-dim); font-style: italic; }
+.vuoto a { color: var(--gold); }
+
+/* DETTAGLIO PERSONAGGIO */
+
+/* Banner immagine di sfondo */
+.banner {
+    width: 100%;
+    height: 380px;
+    background-color: var(--bg2);
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Gradiente scuro sopra l'immagine per leggere il testo */
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(10, 8, 6, 0.95) 0%,
+        rgba(10, 8, 6, 0.5) 50%,
+        rgba(10, 8, 6, 0.1) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+}
+
+.banner-content {
+    padding: 2rem 2.5rem;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.dettaglio-nome {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    font-size: 2.4rem;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+}
+
+.dettaglio-sub {
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.livello-badge {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.1rem 0.6rem;
+    font-style: normal;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+}
+
+.dettaglio-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+/* Layout a due colonne */
+.dettaglio-body {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+}
+
+.dettaglio-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Barra laterale statistiche */
+.dettaglio-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    position: sticky;
+    top: 1.5rem;
+}
+
+.stats-dettaglio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+}
+
+.stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+}
+
+.stat-emoji  { font-size: 1rem; flex-shrink: 0; }
+.stat-nome   { font-size: 0.78rem; color: var(--text-dim); font-family: 'Cinzel', serif; flex: 1; white-space: nowrap; }
+.stat-valore { font-size: 1.1rem; color: var(--gold-light); font-family: 'Cinzel', serif; font-weight: 700; flex-shrink: 0; }
+.stat-mod    { font-size: 0.8rem; color: var(--text-dim); flex-shrink: 0; padding-left: 0.3rem; }
+
+/* Sezioni testo */
+.sezione {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.sezione-titolo {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.sezione-testo {
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+/* ANTEPRIMA IMMAGINE IN MODIFICA */
+.anteprima-img { margin-bottom: 1rem; }
+.anteprima-img img {
+    max-width: 200px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.sidebar-img {
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.sidebar-img img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* HERO SECTION */
+.hero {
+    width: 100%;
+    height: 460px;
+    background-color: var(--bg2);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(10, 8, 6, 0.97) 0%,
+        rgba(10, 8, 6, 0.55) 50%,
+        rgba(10, 8, 6, 0.2) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-content {
+    padding: 2.5rem 2.5rem;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.hero-pre {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    opacity: 0.8;
+}
+
+.hero-titolo {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: var(--gold-light);
+    text-shadow: 0 2px 20px rgba(0,0,0,0.9);
+    line-height: 1.1;
+}
+
+.hero-citazione {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+}
+
+/* STATISTICHE RAPIDE */
+.home-stats {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+}
+
+.home-stat {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 2rem;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+}
+
+.home-stat-numero {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.home-stat-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.05em;
+}
+
+/* PLACEHOLDER CARD SENZA IMMAGINE */
+.card-img-placeholder {
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
